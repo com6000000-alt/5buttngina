@@ -1,0 +1,50 @@
+      
+      
+      
+**Architectural Standards & Coding Philosophy**
+
+1. **Configuration Paradigm: "Externalized Configuration"**
+   - Treat all file paths, directories, and environmental constants as "Configuration," not code. 
+   - These MUST be defined as Global Variables at the top of the script (prepared for easy extraction to an .ini file later). 
+   - Functions must remain "Config-Agnostic" (they use the variables, they do not contain hardcoded strings).
+
+2. **Execution Flow: "Defensive Observability"**
+   - Implement "State Logging" immediately BEFORE any external system call (ShellExecute, Run, FileWrite). 
+   - We must see the variable's value in the Console *before* the operation triggers, to aid in debugging crashes.
+
+3. **Resource Management: "Lazy Evaluation"**
+   - Do not query GUI states or variables inside high-frequency loops (like the `While 1` loop).
+   - Fetch data (GUICtrlRead) only "Just-In-Time" (JIT) within the specific Event Handler function triggered by the user.
+
+4. **Maintenance: "Preserve Intent"**
+   - If existing comments describe logic dependencies (e.g., "Variable name X matches File name Y"), treat these as structural constraints. Do not refactor them away.
+      
+**Architectural Standards & Coding Philosophy** end **     
+      
+      
+      
+      Paradigm:  Paradigma / Denkmuster (Grundsätzliche Art der Programmierung)
+      
+      Externalization:  Auslagerung (Konfiguration aus dem Code herausnehmen)
+      
+      Agnostic:  Agnostisch / Unabhängig (Die Funktion "weiß" nicht, welcher Pfad drin steht, sie nutzt nur die Variable)
+      
+      Lazy Evaluation:  Träge Auswertung (Werte erst berechnen/lesen, wenn sie wirklich gebraucht werden)
+      
+      Just-In-Time (JIT):  Gerade rechtzeitig
+      
+      Observability:  Beobachtbarkeit (Wie gut kann man von außen sehen, was das Programm gerade tut?)
+      
+      Defensive Programming:  Defensives Programmieren (Code so schreiben, dass er Fehler erwartet und abfängt)
+	  
+	  
+	  
+	  
+	  ###3###
+	  
+	  add git del open web buttn
+	  
+	  
+	  buttn gitDEL
+	  
+	  https://github.com/e6000000/tst1/settings
